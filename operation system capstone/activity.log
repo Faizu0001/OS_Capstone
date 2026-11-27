@@ -1,0 +1,25 @@
+2026-11-14 13:08:47,083 INFO Simulation started: input=D:\operation system capstone\config\sample.json format=text
+2026-11-14 13:08:47,084 INFO Simulation completed successfully.
+2026-11-14 13:09:05,548 INFO Simulation started: input=config\sample.json format=text
+2026-11-14 13:09:05,550 INFO Simulation completed successfully.
+2026-11-14 13:09:16,503 INFO Simulation started: input=config\sample.json format=json
+2026-11-14 13:09:16,505 INFO Simulation completed successfully.
+2026-11-14 13:20:53,385 INFO Simulation started: input=D:\operation system capstone\config\sample.json format=text
+2026-11-14 13:20:53,387 INFO Simulation completed successfully.
+2026-11-14 13:21:05,733 INFO Sample module completed: deadlock
+2026-11-14 13:21:20,827 INFO Test suite completed with exit code 0.
+2026-11-14 13:21:34,649 INFO Simulation started: input=. format=text
+2026-11-14 13:21:34,649 ERROR Simulation failed.
+Traceback (most recent call last):
+  File "D:\operation system capstone\main.py", line 178, in run_menu
+    execute(input_path, None, "text")
+  File "D:\operation system capstone\main.py", line 64, in execute
+    result = run_simulation(load_config(input_path))
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\operation system capstone\main.py", line 55, in load_config
+    with path.open("r", encoding="utf-8") as source:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '.'

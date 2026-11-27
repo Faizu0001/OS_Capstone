@@ -1,0 +1,28 @@
+OS RESOURCE MANAGEMENT SIMULATOR
+==================================
+
+1. CPU SCHEDULING (lower average times are better)
+Algorithm            | Avg wait | Avg turnaround | Avg response | Timeline                                                                      
+---------------------+----------+----------------+--------------+-------------------------------------------------------------------------------
+FCFS                 | 4.75     | 8.75           | 4.75         | P1[0-7] P2[7-11] P3[11-12] P4[12-16]                                          
+SJF (non-preemptive) | 4.0      | 8.0            | 4.0          | P1[0-7] P3[7-8] P2[8-12] P4[12-16]                                            
+Round Robin (q=2)    | 5.0      | 9.0            | 1.5          | P1[0-2] P2[2-4] P1[4-6] P3[6-7] P2[7-9] P4[9-11] P1[11-13] P4[13-15] P1[15-16]
+
+2. FIXED-PARTITION MEMORY (higher allocation count; lower waste)
+Strategy  | Allocated | Failed | Internal fragmentation
+----------+-----------+--------+-----------------------
+First Fit | 3         | 1      | 559                   
+Best Fit  | 4         | 0      | 433                   
+Worst Fit | 3         | 1      | 659                   
+
+3. DEADLOCK AVOIDANCE (Banker's safety check)
+State: SAFE | Safe sequence: P1 -> P3 -> P4 -> P0 -> P2
+
+4. DISK SCHEDULING (lower head movement is better)
+Algorithm    | Service order                                          | Total movement
+-------------+--------------------------------------------------------+---------------
+FCFS         | 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67        | 640           
+SSTF         | 65 -> 67 -> 37 -> 14 -> 98 -> 122 -> 124 -> 183        | 236           
+SCAN (right) | 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 37 -> 14 | 331           
+
+Interpretation: scheduling results depend on arrival/burst patterns; memory fit policies trade placement against fragmentation; Banker's safety is a snapshot, and disk movement depends on request order.
